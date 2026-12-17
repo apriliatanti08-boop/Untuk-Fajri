@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Fajri</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at bottom, #0f172a 0%, #050816 55%, #000000 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bintang di latar belakang */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      animation: twinkle 2.5s infinite ease-in-out alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Pengaturan Halaman */
+    .page {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 2;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.05);
+    }
+
+    /* Halaman 1: Depan */
+    .front-title {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(255, 117, 151, 0.8), 0 0 40px rgba(255, 117, 151, 0.4);
+      margin-bottom: 16px;
+      animation: floatText 3s ease-in-out infinite;
+    }
+
+    .front-sub {
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-bottom: 32px;
+      letter-spacing: 1px;
+    }
+
+    .btn {
+      padding: 14px 36px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #ff4d79, #ff7597);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 77, 121, 0.6);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 0 35px rgba(255, 77, 121, 0.9);
+    }
+
+    /* Halaman 2: I Love You + Bunga */
+    .love-text {
+      font-size: clamp(2.4rem, 7vw, 4.5rem);
+      font-weight: 700;
+      color: #ffd1dc;
+      text-shadow: 0 0 20px #ff4d79, 0 0 45px #ff7597;
+      margin-bottom: 8px;
+      animation: floatText 3s ease-in-out infinite;
+    }
+
+    .from-text {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+      margin-bottom: 40px;
+      letter-spacing: 1.5px;
+    }
+
+    /* Wadah Bunga */
+    .garden {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 36px;
+      height: 220px;
+      margin-top: 10px;
+    }
+
+    .flower {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: bottom center;
+      animation: sway 3.5s ease-in-out infinite alternate;
+    }
+
+    .flower:nth-child(2) {
+      transform: scale(1.2);
+      animation-delay: 0.4s;
+    }
+
+    .flower:nth-child(3) {
+      animation-delay: 0.8s;
+    }
+
+    .bloom {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      transform: scale(0);
+      transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .show-flowers .bloom {
+      transform: scale(1);
+    }
+
+    .petal {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: radial-gradient(circle at 30% 30%, #ffe4ec, #ff4d79);
+      border-radius: 50% 50% 0 50%;
+      box-shadow: 0 0 18px rgba(255, 77, 121, 0.8);
+      top: 50%;
+      left: 50%;
+      transform-origin: 0 0;
+    }
+
+    .petal:nth-child(1) { transform: rotate(0deg) translate(-100%, -100%); }
+    .petal:nth-child(2) { transform: rotate(90deg) translate(-100%, -100%); }
+    .petal:nth-child(3) { transform: rotate(180deg) translate(-100%, -100%); }
+    .petal:nth-child(4) { transform: rotate(270deg) translate(-100%, -100%); }
+
+    .center {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle, #fff3b0, #ffbe0b);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 14px #ffbe0b;
+      z-index: 2;
+    }
+
+    .stem {
+      width: 5px;
+      height: 0;
+      background: linear-gradient(to top, #14532d, #22c55e);
+      border-radius: 4px;
+      transition: height 1.2s ease;
+    }
+
+    .show-flowers .stem {
+      height: 120px;
+    }
+
+    .btn-back {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 10px 22px;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      border-radius: 30px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      z-index: 5;
+      transition: background 0.25s ease;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    @keyframes floatText {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes sway {
+      from { transform: rotate(-4deg); }
+      to { transform: rotate(4deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <!-- Halaman 1: Depan -->
+  <div class="page" id="page1">
+    <h1 class="front-title">Untuk Fajri</h1>
+    <p class="front-sub">Ada sesuatu yang spesial buat kamu ✨</p>
+    <button class="btn" onclick="openFlower()">Buka Bunga 🌸</button>
+  </div>
+
+  <!-- Halaman 2: I Love You + Bunga -->
+  <div class="page hidden" id="page2">
+    <h1 class="love-text">I love you</h1>
+    <p class="from-text">Untuk Fajri, dari April</p>
+
+    <div class="garden">
+      <div class="flower">
+        <div class="bloom">
+          <div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div>
+          <div class="center"></div>
+        </div>
+        <div class="stem"></div>
+      </div>
+
+      <div class="flower">
+        <div class="bloom">
+          <div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div>
+          <div class="center"></div>
+        </div>
+        <div class="stem"></div>
+      </div>
+
+      <div class="flower">
+        <div class="bloom">
+          <div class="petal"></div><div class="petal"></div>
+          <div class="petal"></div><div class="petal"></div>
+          <div class="center"></div>
+        </div>
+        <div class="stem"></div>
+      </div>
+    </div>
+
+    <button class="btn-back" onclick="goBack()">Kembali</button>
+  </div>
+
+  <script>
+    // Membuat bintang secara acak
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.5 + 1;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      starsContainer.appendChild(star);
+    }
+
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+
+    function openFlower() {
+      page1.classList.add('hidden');
+      page2.classList.remove('hidden');
+      setTimeout(() => {
+        page2.classList.add('show-flowers');
+      }, 200);
+    }
+
+    function goBack() {
+      page2.classList.remove('show-flowers');
+      page2.classList.add('hidden');
+      page1.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
